@@ -5,18 +5,6 @@
  */
 var canBeTypedWords = function(text, brokenLetters) {
 let words=text.split(" ")
-let count=0
-for(let word of words){
-    let canType=true
-    for(let letter of brokenLetters){
-        if(word.includes(letter)){
-        canType=false
-        break            
-        }
-    }
-    if(canType){
-        count++
-    }
-}
-return count
+
+return words.filter(word=>![...brokenLetters].some(letter=>word.includes(letter))).length
 };
